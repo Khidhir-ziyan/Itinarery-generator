@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Travel Itinerary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .cover-page {
+            position: relative;
+            height: 297mm; /* A4 height */
+            width: 210mm; /* A4 width */
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20mm;
+            box-sizing: border-box;
+        }
+        
+        .brand-header {
+            position: absolute;
+            top: 20mm;
+            left: 20mm;
+            right: 20mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10mm;
+        }
+        
+        .brand-logo {
+            max-height: 40px;
+        }
+        
+        .brand-socials {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .brand-socials a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 10px;
+        }
+        
+        .cover-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .product-name {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-transform: uppercase;
+        }
+        
+        .period-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #34495e;
+        }
+        
+        .city-trip {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+        
+        .start-date {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+        
+        .highlights {
+            text-align: left;
+            max-width: 80%;
+        }
+        
+        .highlights ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .highlights li {
+            font-size: 16px;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .highlights li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #e74c3c;
+            font-size: 20px;
+        }
+        
+        .price-usd {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 30px;
+            color: #27ae60;
+        }
+        
+        /* Page styles for inner pages */
+        .page {
+            min-height: 297mm;
+            width: 210mm;
+            padding: 20mm;
+            box-sizing: border-box;
+            position: relative;
+        }
+        
+        .page-header {
+            position: absolute;
+            top: 10mm;
+            left: 20mm;
+            right: 20mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5mm;
+        }
+        
+        .page-header .logo {
+            height: 30px;
+        }
+        
+        .page-footer {
+            position: absolute;
+            bottom: 10mm;
+            left: 20mm;
+            right: 20mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #ddd;
+            padding-top: 5mm;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .page-content {
+            margin-top: 35mm;
+            margin-bottom: 35mm;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 20px 0 15px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .pricing-table th, .pricing-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .pricing-table th {
+            background-color: #ecf0f1;
+            font-weight: bold;
+        }
+        
+        .daily-activity {
+            margin: 25px 0;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background-color: #f9f9f9;
+        }
+        
+        .day-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .activity-date {
+            font-weight: bold;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .activity-meals {
+            color: #27ae60;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .activity-description {
+            margin: 10px 0;
+        }
+        
+        .activity-photos {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .activity-photo {
+            flex: 1;
+            max-width: 30%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        
+        .inclusions-exclusions {
+            margin: 20px 0;
+        }
+        
+        .inclusions-exclusions ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .inclusions-exclusions li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .inclusions-exclusions li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+        }
+        
+        .exclusions li:before {
+            content: "✗";
+            color: #e74c3c;
+        }
+        
+        .mandatory-shops {
+            background-color: #fef9e7;
+            padding: 15px;
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+        }
+        
+        .terms-section {
+            margin: 20px 0;
+        }
+        
+        .terms-section h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-top: 15px;
+        }
+        
+        .terms-section p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <div class="brand-header">
+            <% if (itinerary.brand_info && itinerary.brand_info.logo_url) { %>
+                <img src="<%= itinerary.brand_info.logo_url %>" alt="Brand Logo" class="brand-logo" />
+            <% } %>
+            <div class="brand-socials">
+                <% if (itinerary.brand_info && itinerary.brand_info.instagram) { %>
+                    <a href="<%= itinerary.brand_info.instagram %>">Instagram</a>
+                <% } %>
+                <% if (itinerary.brand_info && itinerary.brand_info.tiktok) { %>
+                    <a href="<%= itinerary.brand_info.tiktok %>">TikTok</a>
+                <% } %>
+            </div>
+        </div>
+        
+        <div class="cover-content">
+            <h1 class="product-name"><%= itinerary.product_name || 'TRAVEL ITINERARY' %></h1>
+            
+            <div class="period-text"><%= itinerary.period_text || 'DURATION' %></div>
+            
+            <div class="city-trip"><%= itinerary.city_trip || 'CITIES TO VISIT' %></div>
+            
+            <div class="start-date"><%= itinerary.start_date || 'START DATE' %></div>
+            
+            <div class="highlights">
+                <% if (itinerary.cover_highlights && Array.isArray(itinerary.cover_highlights)) { %>
+                    <ul>
+                        <% itinerary.cover_highlights.forEach(function(highlight) { %>
+                            <li><%= highlight %></li>
+                        <% }); %>
+                    </ul>
+                <% } %>
+            </div>
+            
+            <div class="price-usd">
+                FROM USD <%= itinerary.price_usd ? parseFloat(itinerary.price_usd).toFixed(2) : '0.00' %>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Break -->
+    <div style="page-break-after: always;"></div>
+
+    <!-- Pricing Details Page -->
+    <div class="page">
+        <div class="page-header">
+            <% if (itinerary.brand_info && itinerary.brand_info.logo_url) { %>
+                <img src="<%= itinerary.brand_info.logo_url %>" alt="Brand Logo" class="logo" />
+            <% } %>
+            <div class="page-number">Page 2</div>
+        </div>
+        
+        <div class="page-content">
+            <h2 class="section-title">PRICING DETAILS</h2>
+            
+            <% if (itinerary.pricing_details) { %>
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Package Type</th>
+                            <th>Twin Share</th>
+                            <th>CNB</th>
+                            <th>Tax</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (Array.isArray(itinerary.pricing_details)) { %>
+                            <% itinerary.pricing_details.forEach(function(price) { %>
+                                <tr>
+                                    <td><%= price.package_type || 'Package' %></td>
+                                    <td><%= price.twin_share || '-' %></td>
+                                    <td><%= price.cnb || '-' %></td>
+                                    <td><%= price.tax || '-' %></td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <!-- If pricing_details is an object instead of array -->
+                            <tr>
+                                <td>Standard</td>
+                                <td><%= itinerary.pricing_details.twin_share || '-' %></td>
+                                <td><%= itinerary.pricing_details.cnb || '-' %></td>
+                                <td><%= itinerary.pricing_details.tax || '-' %></td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            <% } %>
+        </div>
+        
+        <div class="page-footer">
+            <div class="brand-info">
+                <% if (itinerary.brand_info && itinerary.brand_info.address) { %>
+                    <%= itinerary.brand_info.address %>
+                <% } %>
+            </div>
+            <div class="page-number">2</div>
+        </div>
+    </div>
+
+    <!-- Page Break -->
+    <div style="page-break-after: always;"></div>
+
+    <!-- Daily Activities -->
+    <% if (itinerary.daily_activities && Array.isArray(itinerary.daily_activities)) { %>
+        <% itinerary.daily_activities.forEach(function(activity, index) { %>
+            <div class="page">
+                <div class="page-header">
+                    <% if (itinerary.brand_info && itinerary.brand_info.logo_url) { %>
+                        <img src="<%= itinerary.brand_info.logo_url %>" alt="Brand Logo" class="logo" />
+                    <% } %>
+                    <div class="page-number">Day <%= activity.day_number %> - Page <%= index + 3 %></div>
+                </div>
+                
+                <div class="page-content">
+                    <h2 class="section-title">DAY <%= activity.day_number %> | <%= activity.date %></h2>
+                    
+                    <div class="daily-activity">
+                        <div class="day-title"><%= activity.title_location %></div>
+                        <div class="activity-date"><%= activity.date %></div>
+                        <div class="activity-meals">Meals: <%= activity.meals %></div>
+                        <div class="activity-description"><%= activity.description %></div>
+                        
+                        <% if (activity.photos && activity.photos.length > 0) { %>
+                            <div class="activity-photos">
+                                <% activity.photos.forEach(function(photo, photoIdx) { %>
+                                    <% if (photoIdx < 3) { // Limit to 3 photos %> 
+                                        <img src="<%= photo %>" alt="Day <%= activity.day_number %> Photo" class="activity-photo" />
+                                    <% } %>
+                                <% }); %>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+                
+                <div class="page-footer">
+                    <div class="brand-info">
+                        <% if (itinerary.brand_info && itinerary.brand_info.address) { %>
+                            <%= itinerary.brand_info.address %>
+                        <% } %>
+                    </div>
+                    <div class="page-number"><%= index + 3 %></div>
+                </div>
+            </div>
+            
+            <% if (index < itinerary.daily_activities.length - 1) { %>
+                <div style="page-break-after: always;"></div>
+            <% } %>
+        <% }); %>
+    <% } %>
+
+    <!-- Page Break -->
+    <div style="page-break-after: always;"></div>
+
+    <!-- Inclusions and Exclusions Page -->
+    <div class="page">
+        <div class="page-header">
+            <% if (itinerary.brand_info && itinerary.brand_info.logo_url) { %>
+                <img src="<%= itinerary.brand_info.logo_url %>" alt="Brand Logo" class="logo" />
+            <% } %>
+            <div class="page-number">Page <%= (itinerary.daily_activities && Array.isArray(itinerary.daily_activities)) ? itinerary.daily_activities.length + 3 : 3 %></div>
+        </div>
+        
+        <div class="page-content">
+            <h2 class="section-title">WHAT'S INCLUDED</h2>
+            <div class="inclusions-exclusions inclusions">
+                <% if (itinerary.inclusions && Array.isArray(itinerary.inclusions)) { %>
+                    <ul>
+                        <% itinerary.inclusions.forEach(function(inclusion) { %>
+                            <li><%= inclusion %></li>
+                        <% }); %>
+                    </ul>
+                <% } %>
+            </div>
+            
+            <h2 class="section-title">WHAT'S NOT INCLUDED</h2>
+            <div class="inclusions-exclusions exclusions">
+                <% if (itinerary.exclusions && Array.isArray(itinerary.exclusions)) { %>
+                    <ul>
+                        <% itinerary.exclusions.forEach(function(exclusion) { %>
+                            <li><%= typeof exclusion === 'object' ? exclusion.item || exclusion : exclusion %></li>
+                        <% }); %>
+                    </ul>
+                <% } else if (itinerary.exclusions) { %>
+                    <p><%= itinerary.exclusions %></p>
+                <% } %>
+            </div>
+            
+            <% if (itinerary.mandatory_shops) { %>
+                <h2 class="section-title">MANDATORY SHOPS</h2>
+                <div class="mandatory-shops">
+                    <% if (Array.isArray(itinerary.mandatory_shops)) { %>
+                        <ul>
+                            <% itinerary.mandatory_shops.forEach(function(shop) { %>
+                                <li><%= typeof shop === 'object' ? shop.name || shop : shop %></li>
+                            <% }); %>
+                        </ul>
+                    <% } else { %>
+                        <p><%= itinerary.mandatory_shops %></p>
+                    <% } %>
+                    <p><em>Please note: Visiting these shops is mandatory. Failure to do so may result in penalties.</em></p>
+                </div>
+            <% } %>
+        </div>
+        
+        <div class="page-footer">
+            <div class="brand-info">
+                <% if (itinerary.brand_info && itinerary.brand_info.address) { %>
+                    <%= itinerary.brand_info.address %>
+                <% } %>
+            </div>
+            <div class="page-number"><%= (itinerary.daily_activities && Array.isArray(itinerary.daily_activities)) ? itinerary.daily_activities.length + 3 : 3 %></div>
+        </div>
+    </div>
+
+    <!-- Page Break -->
+    <div style="page-break-after: always;"></div>
+
+    <!-- Terms and Conditions Page -->
+    <div class="page">
+        <div class="page-header">
+            <% if (itinerary.brand_info && itinerary.brand_info.logo_url) { %>
+                <img src="<%= itinerary.brand_info.logo_url %>" alt="Brand Logo" class="logo" />
+            <% } %>
+            <div class="page-number">Final Page</div>
+        </div>
+        
+        <div class="page-content">
+            <h2 class="section-title">TERMS AND CONDITIONS</h2>
+            <div class="terms-section">
+                <% if (itinerary.terms) { %>
+                    <% if (typeof itinerary.terms === 'object' && itinerary.terms.conditions) { %>
+                        <h4>TOUR CONDITIONS</h4>
+                        <% if (Array.isArray(itinerary.terms.conditions)) { %>
+                            <% itinerary.terms.conditions.forEach(function(condition) { %>
+                                <p><%= condition %></p>
+                            <% }); %>
+                        <% } else { %>
+                            <p><%= itinerary.terms.conditions %></p>
+                        <% } %>
+                        
+                        <% if (itinerary.terms.cancellation_policy) { %>
+                            <h4>CANCELLATION POLICY</h4>
+                            <% if (Array.isArray(itinerary.terms.cancellation_policy)) { %>
+                                <% itinerary.terms.cancellation_policy.forEach(function(policy) { %>
+                                    <p><%= policy %></p>
+                                <% }); %>
+                            <% } else { %>
+                                <p><%= itinerary.terms.cancellation_policy %></p>
+                            <% } %>
+                        <% } %>
+                    <% } else { %>
+                        <p><%= itinerary.terms %></p>
+                    <% } %>
+                <% } %>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            <div class="brand-info">
+                <% if (itinerary.brand_info && itinerary.brand_info.address) { %>
+                    <%= itinerary.brand_info.address %>
+                <% } %>
+            </div>
+            <div class="page-number">Final</div>
+        </div>
+    </div>
+</body>
+</html>
